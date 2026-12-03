@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Bond Survey</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'website/survey.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'website/favicon.png' %}">
+</head>
+<body class="{% if selected_bond %}{{ selected_bond.actor|lower|cut:' ' }}{% endif %}">
+
+<nav>
+    <a href="/">← Home</a>
+</nav>
+
+<div class="container">
+
+    <h1>Who is your favorite Bond?</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="bond-grid">
+            {% for bond in bonds %}
+            <button type="submit" name="bond_id" value="{{ bond.id }}"
+                    class="bond-btn {{ bond.actor|lower|cut:' ' }} {% if selected_bond.id == bond.id %}active{% endif %}">
+                {{ bond.actor }}
+            </button>
+            {% endfor %}
+        </div>
+    </form>
+
+    {% if selected_bond %}
+    <div class="results">
+        <h2>Your favourite {{ selected_bond.actor }} film?</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="bond_id" value="{{ selected_bond.id }}">
+            <ul>
+                {% for film in films %}
+                <li>
+                    <button type="submit" name="film_id" value="{{ film.id }}"
+                            class="film-btn {% if selected_film.id == film.id %}active{% endif %}">
+                        <span class="year">{{ film.year }}</span>
+                        <span class="title">{{ film.title }}</span>
+                    </button>
+                </li>
+                {% endfor %}
+            </ul>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if selected_film %}
+    <div class="selection-message">
+        <p>You've selected <strong>{{ selected_film.title }}</strong> from <strong>{{ selected_bond.actor }}</strong>'s
+            run as Bond — an excellent choice!</p>
+    </div>
+    {% endif %}
+
+</div>
+<footer>
+  <p>Bond: License to Binge &nbsp;—&nbsp; A tribute to 007</p>
+</footer>
+</body>
+</html>

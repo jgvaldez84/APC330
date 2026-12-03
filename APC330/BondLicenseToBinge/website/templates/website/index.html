@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'website/style.css' %}">
+    <link rel="icon" type="image/svg+xml" href="{% static 'website/favicon.png' %}">
+</head>
+
+<body>
+
+    <!-- Decorative corners & lines -->
+    <div class="line-top"></div>
+    <div class="line-bottom"></div>
+    <div class="corner corner--tl"></div>
+    <div class="corner corner--tr"></div>
+    <div class="corner corner--bl"></div>
+    <div class="corner corner--br"></div>
+
+    <div class="container">
+        <p class="eyebrow">Shaken, not stirred</p>
+        <h1 class="headline">Bond:<br><em>License to Binge</em></h1>
+        <p class="subtext">This is a fan site created immediately after watching all 25 James Bond films in successive
+            order. I wanted to share my thoughts and reflections on each actor who portrayed the iconic character of
+            James Bond over the years.</p>
+
+        <div class="divider"><span>est. 2025</span></div>
+        <a href="/connery" class="cta">Let's start at the beginning</a>
+    </div>
+
+</body>
+
+</html>
